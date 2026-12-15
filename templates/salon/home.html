@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Velvet & Vine | Beauty Salon{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><i></i> YOUR MOMENT. YOUR GLOW.</p>
+    <h1>Beauty is a ritual.<br><em>Make time for you.</em></h1>
+    <p class="hero-text">Thoughtful treatments, talented hands and a little time set aside just for yourself.</p>
+    <div class="hero-actions"><a class="btn btn-accent" href="{% url 'service_list' %}">Explore services <span>↗</span></a><a class="text-link" href="{% url 'appointment_create' %}">Book an appointment</a></div>
+    <div class="hero-proof"><span>✳ Considered care</span><span>✳ Trusted specialists</span></div>
+  </div>
+  <div class="hero-art" role="img" aria-label="Elegant salon interior"><div class="mirror"><span></span></div><div class="art-note"><span>THE V&amp;V EDIT</span><b>Self-care,<br>beautifully done.</b><a href="{% url 'appointment_create' %}">Reserve a chair →</a></div><div class="art-index">01 / VELVET &amp; VINE</div></div>
+</section>
+<div class="collection-strip"><span>PERSONAL CARE. POLISHED DETAILS.</span><b>HAIR</b><b>SKIN</b><b>NAILS</b><b>MAKEUP</b><b>WELLNESS</b></div>
+<section class="section"><div class="section-heading"><div><p class="eyebrow">THE SALON MENU</p><h2>Made for your kind of glow.</h2></div><a class="text-link" href="{% url 'service_list' %}">View all services ↗</a></div>
+<div class="service-grid">{% for service in services %}<article class="service-card">{% if service.image_url %}<div class="service-photo" style="--photo-url: url('{{ service.image_url }}')"><img src="{{ service.image_url }}" alt="{{ service.name }}"></div>{% else %}<div class="service-photo service-photo-placeholder" aria-hidden="true"></div>{% endif %}<div class="service-card-copy"><span class="service-index">0{{ forloop.counter }}</span><h3>{{ service.name }}</h3><p>{{ service.description|truncatewords:18 }}</p><div class="service-meta"><span>{{ service.duration_minutes }} min</span><strong>₹{{ service.price }}</strong></div></div></article>{% empty %}<p class="muted">Services will appear here once added by the salon admin.</p>{% endfor %}</div></section>
+<section class="booking-banner"><div><p class="eyebrow">A GOOD DAY STARTS HERE</p><h2>Your chair is waiting.</h2></div><a class="btn btn-dark" href="{% url 'appointment_create' %}">Book your visit ↗</a></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Velvet & Vine{% endblock %}
+{% block content %}
+<section class="page-head"><p class="eyebrow">OVERVIEW</p><h1>{% if is_admin %}Salon dashboard{% else %}Your dashboard{% endif %}</h1><p>Welcome back, {{ user.first_name|default:user.username }}.</p></section>
+<div class="stats-grid"><div class="stat-card"><span>Total appointments</span><strong>{{ total_appointments }}</strong></div><div class="stat-card"><span>Pending appointments</span><strong>{{ pending_count }}</strong></div><div class="stat-card"><span>{% if is_admin %}All services{% else %}Available services{% endif %}</span><strong>{{ service_count }}</strong></div></div>
+<div class="section-heading compact"><h2>Recent appointments</h2><a class="text-link" href="{% url 'appointment_list' %}">View all ↗</a></div>
+<div class="table-wrap"><table><thead><tr>{% if is_admin %}<th>Customer</th>{% endif %}<th>Service</th><th>Staff</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody>{% for item in recent_appointments %}<tr>{% if is_admin %}<td>{{ item.customer.username }}</td>{% endif %}<td>{{ item.service.name }}</td><td>{{ item.staff_member.name }}</td><td>{{ item.appointment_date|date:"d M Y" }}</td><td>{{ item.appointment_time|time:"g:i A" }}</td><td><span class="status status-{{ item.status|lower }}">{{ item.status }}</span></td></tr>{% empty %}<tr><td colspan="6" class="empty">No appointments yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="actions-row"><a class="btn btn-dark" href="{% url 'appointment_create' %}">Book appointment</a>{% if is_admin %}<a class="btn btn-outline" href="{% url 'service_create' %}">Add service</a>{% endif %}</div>
+{% endblock %}

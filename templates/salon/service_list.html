@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Services | Velvet & Vine{% endblock %}
+{% block content %}
+<section class="page-head"><p class="eyebrow">THE SALON MENU</p><h1>Our services</h1><p>Good care, delivered with attention to every detail.</p></section>
+<form class="search-bar" method="get"><input name="q" value="{{ query }}" placeholder="Search services..."><button class="btn btn-dark">Search</button></form>
+{% if user.is_staff %}<div class="actions-row"><a class="btn btn-outline" href="{% url 'service_create' %}">+ Add service</a></div>{% endif %}
+<div class="service-grid">{% for service in services %}<article class="service-card">{% if service.image_url %}<div class="service-photo" style="--photo-url: url('{{ service.image_url }}')"><img src="{{ service.image_url }}" alt="{{ service.name }}"></div>{% else %}<div class="service-photo service-photo-placeholder" aria-hidden="true"></div>{% endif %}<div class="service-card-copy"><span class="service-index">0{{ forloop.counter }}</span><span class="eyebrow">SALON TREATMENT</span><h3>{{ service.name }}</h3><p>{{ service.description }}</p><div class="service-meta"><span>{{ service.duration_minutes }} minutes</span><strong>₹{{ service.price }}</strong></div><div class="card-actions"><a class="text-link" href="{% url 'appointment_create' %}">Book this ↗</a>{% if user.is_staff %}<a href="{% url 'service_update' service.pk %}">Edit</a><a href="{% url 'service_delete' service.pk %}">Delete</a>{% endif %}</div></div></article>{% empty %}<p class="muted">No services found. {% if user.is_staff %}Add the first service above.{% endif %}</p>{% endfor %}</div>
+{% endblock %}

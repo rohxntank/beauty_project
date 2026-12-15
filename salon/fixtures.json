@@ -1,0 +1,77 @@
+[
+  {
+    "model": "salon.service",
+    "pk": 1,
+    "fields": {
+      "name": "Signature Haircut",
+      "description": "A personalised cut and finish designed around your style.",
+      "duration_minutes": 45,
+      "price": "650.00",
+      "image": "images/services/signature-haircut.png",
+      "is_active": true
+    }
+  },
+  {
+    "model": "salon.service",
+    "pk": 2,
+    "fields": {
+      "name": "Classic Manicure",
+      "description": "Nail shaping, cuticle care and a polished finish.",
+      "duration_minutes": 40,
+      "price": "500.00",
+      "image": "images/services/classic-manicure.png",
+      "is_active": true
+    }
+  },
+  {
+    "model": "salon.service",
+    "pk": 3,
+    "fields": {
+      "name": "Glow Facial",
+      "description": "A refreshing facial treatment for clean, hydrated skin.",
+      "duration_minutes": 60,
+      "price": "1200.00",
+      "image": "images/services/glow-facial.png",
+      "is_active": true
+    }
+  },
+  {
+    "model": "salon.service",
+    "pk": 4,
+    "fields": {
+      "name": "Relaxing Head Massage",
+      "description": "A calming scalp massage to help you unwind.",
+      "duration_minutes": 30,
+      "price": "450.00",
+      "image": "images/services/head-massage.png",
+      "is_active": true
+    }
+  },
+  {
+    "model": "salon.staffmember",
+    "pk": 1,
+    "fields": {
+      "name": "Aarav Mehta",
+      "specialty": "Hair styling",
+      "is_active": true
+    }
+  },
+  {
+    "model": "salon.staffmember",
+    "pk": 2,
+    "fields": {
+      "name": "Mira Kapoor",
+      "specialty": "Skin and facial care",
+      "is_active": true
+    }
+  },
+  {
+    "model": "salon.staffmember",
+    "pk": 3,
+    "fields": {
+      "name": "Sana Iyer",
+      "specialty": "Nail care",
+      "is_active": true
+    }
+  }
+]

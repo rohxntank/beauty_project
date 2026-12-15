@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Velvet & Vine Salon{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="announcement">VELVET & VINE <span>·</span> BEAUTY, CARE & CONFIDENCE <span>·</span> APPOINTMENTS OPEN</div>
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}" aria-label="Velvet and Vine home"><span class="brand-mark">V</span><span>VELVET <small>&amp; VINE</small></span></a>
+  <button class="mobile-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-navigation" data-menu-toggle>☰</button>
+  <nav id="main-navigation" data-nav aria-label="Main navigation">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'service_list' %}">Services</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'appointment_list' %}">Appointments</a>
+      {% if user.is_staff %}<a href="/admin/">Admin</a>{% endif %}
+      <form class="inline-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button">Sign out</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Sign in</a>
+      <a class="nav-cta" href="{% url 'register' %}">Create account</a>
+    {% endif %}
+  </nav>
+</header>
+<main id="main-content">
+  {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <div class="footer-brand"><span class="brand-mark">V</span><div><strong>VELVET &amp; VINE</strong><small>Beauty, care &amp; confidence.</small></div></div>
+  <div class="footer-links"><a href="{% url 'service_list' %}">Services</a>{% if user.is_authenticated %}<a href="{% url 'appointment_create' %}">Book a visit</a>{% else %}<a href="{% url 'login' %}">Sign in</a>{% endif %}</div>
+  <span>Student Project · 2648063</span>
+</footer>
+</body></html>
