@@ -10,7 +10,6 @@ from django.utils import timezone
 from datetime import date, time
 from .models import Appointment, Service, StaffMember, appointment_conflicts
 from .forms import AppointmentForm, ServiceForm
-from .models import Appointment, Service, StaffMember
 
 def home(request):
     services = Service.objects.filter(is_active=True)[:3]
